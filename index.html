@@ -12,4 +12,21 @@ function draw(){ctx.clearRect(0,0,W,H);drawRoom();for(const b of boxes){rounded(
 function loop(now){if(!running)return;let dt=Math.min((now-last)/1000,.04);last=now;timeLeft-=dt;if(timeLeft<=0){timeLeft=0;draw();endGame();return}let dx=(keys.ArrowRight||keys.d?1:0)-(keys.ArrowLeft||keys.a?1:0),dy=(keys.ArrowDown||keys.s?1:0)-(keys.ArrowUp||keys.w?1:0);if(touch){dx=touch.dx;dy=touch.dy}let len=Math.hypot(dx,dy)||1;dx/=len;dy/=len;let nx=player.x+dx*player.speed*dt,ny=player.y+dy*player.speed*dt;if(!blocked(nx,player.y,player.r))player.x=nx;if(!blocked(player.x,ny,player.r))player.y=ny;for(let i=items.length-1;i>=0;i--){let it=items[i];it.phase+=dt*3;if(Math.hypot(it.x-player.x,it.y-player.y)<player.r+it.r+3){items.splice(i,1);score+=1;scoreEl.textContent='Punkty: '+score;spawn()}}clockEl.textContent='Czas: '+Math.ceil(timeLeft);draw();raf=requestAnimationFrame(loop)}
 document.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();keys[e.key]=true});document.addEventListener('keyup',e=>keys[e.key]=false);canvas.addEventListener('pointerdown',e=>{canvas.setPointerCapture(e.pointerId);const r=canvas.getBoundingClientRect();touch={sx:(e.clientX-r.left)*W/r.width,sy:(e.clientY-r.top)*H/r.height,dx:0,dy:0}});canvas.addEventListener('pointermove',e=>{if(!touch)return;const r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height;let dx=x-touch.sx,dy=y-touch.sy,l=Math.hypot(dx,dy)||1;touch.dx=dx/l;touch.dy=dy/l});for(const ev of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(ev,()=>touch=null);document.querySelector('#play').addEventListener('click',startGame);document.querySelector('#again').addEventListener('click',startGame);reset();draw();
 })();
+</script>
+<script type="module">
+if (new URLSearchParams(location.search).has('frame_id')) {
+  const status = document.createElement('div');
+  status.textContent = 'Łączenie z Discordem…';
+  status.style.cssText = 'position:absolute;left:12px;bottom:10px;padding:5px 9px;border-radius:8px;background:#101827cc;color:#dbeafe;font:12px system-ui;z-index:5';
+  document.querySelector('#frame').append(status);
+  try {
+    const { DiscordSDK } = await import('https://esm.sh/@discord/embedded-app-sdk');
+    const discordSdk = new DiscordSDK('1587581722923499631');
+    await discordSdk.ready();
+    status.textContent = 'Połączono z Discordem';
+  } catch (error) {
+    status.textContent = 'Gra działa, ale Discord SDK nie połączył się';
+    console.error('Discord SDK:', error);
+  }
+}
 </script></body></html>
