@@ -15,6 +15,7 @@
     .game { width: 100%; aspect-ratio: 4 / 3; max-height: 78vh; background: #090a0f; border: 1px solid #34394b; border-radius: 14px; overflow: hidden; }
     iframe { display: block; width: 100%; height: 100%; border: 0; }
     footer { margin-top: 12px; color: #858da3; font-size: 12px; }
+    #discord-status { margin-top: 8px; color: #a7f3d0; font-size: 12px; }
   </style>
 </head>
 <body>
@@ -26,7 +27,25 @@
         title="Gierki Komputerowe" allow="autoplay; fullscreen"
         allowtransparency="true" scrolling="no" allowfullscreen></iframe>
     </section>
+    <div id="discord-status" aria-live="polite"></div>
     <footer>Wersja przeglądarkowa • projekt Scratch uruchamiany przez TurboWarp</footer>
   </main>
+
+  <script type="module">
+    // Discord dodaje frame_id podczas uruchamiania Activity.
+    // Zwykla wersja przegladarkowa nadal dziala bez SDK.
+    if (new URLSearchParams(window.location.search).has("frame_id")) {
+      const status = document.getElementById("discord-status");
+      try {
+        const { DiscordSDK } = await import("https://esm.sh/@discord/embedded-app-sdk");
+        const discordSdk = new DiscordSDK("1587581722923499631");
+        await discordSdk.ready();
+        status.textContent = "Polaczono z Discordem.";
+      } catch (error) {
+        console.error("Discord Activity SDK:", error);
+        status.textContent = "Nie udalo sie polaczyc z Discordem. Sprawdz konsole.";
+      }
+    }
+  </script>
 </body>
 </html>
