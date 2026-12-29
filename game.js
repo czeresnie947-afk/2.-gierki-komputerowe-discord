@@ -9,14 +9,14 @@ let mode='title',score=0,hidden=0,player={x:-211,y:-116},keys={},last=0,spawn=0,
 const specs={pzpr:{points:10,w:102,h:124},pzprb:{points:20,w:116,h:134},solidarity:{points:-31,w:164,h:72},bocian:{points:0,w:130,h:144}};
 function snd(k){try{audio[k].currentTime=0;audio[k].play().catch(()=>{});}catch{}}
 function start(){mode='game';score=0;hidden=0;player={x:-211,y:-116};objects=[];spawn=0;endingTimer=0;snd('pop');hint.textContent='← / → — poruszaj Gierkiem';}
-function drawImage(name,x,y,w,h,cx=w/2,cy=h/2){const im=imgs[name];if(im?.complete&&im.naturalWidth)ctx.drawImage(im,x-cx,y-cy,w,h);}
+function drawImage(name,x,y,w,h,cx=w/2,cy=h/2){const im=imgs[name];if(im?.complete&&im.naturalWidth){const sx=240+x-cx,sy=180-y-cy;ctx.drawImage(im,sx,sy,w,h);}}
 function touching(a,b){return Math.abs(a.x-b.x)<(a.w+b.w)/2&&Math.abs(a.y-b.y)<(a.h+b.h)/2;}
 function collect(o){const p=specs[o.kind].points;hidden+=p;score+=p;snd('pop');o.dead=true;if(o.kind==='solidarity'){hidden=-31;}}
 function spawnObject(){const names=['pzpr','pzprb','solidarity','bocian'];const kind=names[Math.floor(Math.random()*names.length)];objects.push({kind,x:-220+Math.random()*440,y:178,dead:false});}
-function draw(){ctx.clearRect(0,0,W,H);if(mode==='title'){drawImage('title',240,180,480,360,480,360);return;}if(mode==='end'){drawImage('ending',240,180,432.5,360,438,360);return;}
-drawImage('room',240,180,480,354,480,351);
+function draw(){ctx.clearRect(0,0,W,H);if(mode==='title'){drawImage('title',0,0,480,360,240,180);return;}if(mode==='end'){drawImage('ending',0,0,432.5,360,219,180);return;}
+drawImage('room',0,0,480,354,240,177);
 for(const o of objects){const s=specs[o.kind];drawImage(o.kind,o.x,o.y,s.w,s.h); }
-drawImage('gierek',player.x,player.y,150,185,55,59);
+drawImage('gierek',player.x,player.y,150,185,82.5,88.5);
 ctx.fillStyle='#fff';ctx.font='bold 18px Arial';ctx.textAlign='left';ctx.shadowColor='#000';ctx.shadowBlur=3;ctx.fillText('Punkty: '+score,12,25);ctx.shadowBlur=0;}
 function frame(t){const dt=Math.min(.04,(t-last)/1000||0);last=t;if(mode==='game'){
 const dx=(keys.ArrowRight?1:0)-(keys.ArrowLeft?1:0);if(dx){player.x=clamp(player.x+dx*8,-220,220);player.x=Math.min(220,Math.max(-220,player.x));}
