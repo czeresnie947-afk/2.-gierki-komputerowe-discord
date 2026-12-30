@@ -9,7 +9,7 @@ async function loadOriginalProject(){
   // The official Scaffolding bundle exports window.Scaffolding.
   // Load it with a classic script tag in index.html, not as a module.
   const API=window.Scaffolding;
-  if(!API?.Scaffolding)throw new Error('Nie załadował się plik scaffolding-with-music.js. Sprawdź dostęp do cdn.jsdelivr.net.');
+  if(!API?.Scaffolding)throw new Error('Lokalny silnik Scratch nie udostępnił API Scaffolding. Sprawdź plik /vendor/scaffolding-with-music.js oraz jego konsolowy błąd ładowania.');
 
   setHint('Pobieranie oryginalnego projektu…');
   const response=await fetch('./project.json.gz.b64?v=20261230-1818',{cache:'no-store'});
