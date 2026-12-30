@@ -2,7 +2,7 @@ const APP_ID='1587581722923499631';
 const ASSET='https://assets.scratch.mit.edu/internalapi/asset/';
 const files={title:'55047ff960e3c3ecbaeac0576dfb7316.png',room:'e8cfe2128696d3e94d98c70e082ae6da.png',ending:'890215dd114df162436ac7b6332ee4e0.png',gierek:'8d1776b66361b26db740098a0c9698d1.png',bocian:'a1c4295e739126d291ef35535b64bd44.png',solidarity:'deb683f77e1b0d66a57bbd2a9aac9794.png',solidarity2:'ea95f24e459c0be3840c73cca04ed4ca.png',pzpr:'de80969a525309f1e321e33c6f2270ce.png',pzprb:'361d3bfac399411390ecfd1658d215b3.png',pzprOriginal:'20370f2771c92f853d603788f2d7aac6.png',bocian2:'e68e9ac01da56b66de769bb247ec93f9.png',meow:'83c36d806dc92327b9e7049a565c6bff.wav',pop:'83a9787d4cb6f3b7632b4ddfebf74367.wav'};
 const imgs={},audio={};
-for(const [k,v] of Object.entries(files)){const assetId=v.substring(0,v.lastIndexOf('.'));if(k==='meow'||k==='pop'){audio[k]=new Audio(ASSET+assetId+'/get/');audio[k].preload='auto';}else{const im=new Image();im.src=ASSET+assetId+'/get/';imgs[k]=im;}}
+for(const [k,v] of Object.entries(files)){const assetPath=v;if(k==='meow'||k==='pop'){audio[k]=new Audio(ASSET+assetPath+'/get/');audio[k].preload='auto';}else{const im=new Image();im.src=ASSET+assetPath+'/get/';imgs[k]=im;}}
 const c=document.querySelector('#game'),ctx=c.getContext('2d'),hint=document.querySelector('#hint');
 const W=480,H=360,clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 let mode='title',score=0,hidden=0,player={x:-211,y:-116},keys={},last=0,spawn=0,objects=[],endingTimer=0;
