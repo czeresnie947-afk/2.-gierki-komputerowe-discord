@@ -3,7 +3,7 @@
 const canvas = document.getElementById("game");
 const ctx = canvas.getContext("2d");
 const W = 800, H = 600;
-const root = "/2.-gierki-komputerowe-discord/nowa-gra/assets/Assets/";
+const root = "./assets/Assets/";
 const images = {};
 const imageFiles = {
   scene: "Images/tlo.jpg",
