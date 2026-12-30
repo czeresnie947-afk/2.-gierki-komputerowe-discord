@@ -23,6 +23,7 @@ let blocks = [];
 let lastTime = 0;
 let messageTimer = 0;
 
+function drawAsset(key,x,y,w,h){ const img=images[key]; if(img&&img.complete&&img.naturalWidth) ctx.drawImage(img,x,y,w,h); }
 function rand(min,max){ return Math.floor(Math.random()*(max-min+1))+min; }
 function makeGame(){
   score = 0; playerX = 336; blockSpeed = 1; paused = false;
@@ -80,13 +81,13 @@ function drawSettings(){
   ctx.font="16px Arial";ctx.fillStyle="#fff";ctx.fillText("Dźwięki są generowane w przeglądarce.",400,450);
 }
 function drawGame(){
-  ctx.drawImage(images.scene,0,0,W,H);
+  drawAsset("scene",0,0,W,H);
   ctx.fillStyle="rgba(25,31,32,.78)";ctx.fillRect(0,0,W,48);
   ctx.fillStyle="#f7f0dc";ctx.font="bold 24px Georgia,serif";ctx.textAlign="left";ctx.textBaseline="middle";
   ctx.fillText("Wynik: "+score+" bloczków betonowych",18,25);
   button("Pauza",660,7,120,34);
-  ctx.drawImage(images.player,playerX,472,128,128);
-  for(const b of blocks) ctx.drawImage(images[b.kind==="good"?"block":"helmet"],b.x,b.y,64,64);
+  drawAsset("player",playerX,472,128,128);
+  for(const b of blocks) drawAsset(b.kind==="good"?"block":"helmet",b.x,b.y,64,64);
   if(paused){
     ctx.fillStyle="rgba(8,12,16,.72)";ctx.fillRect(0,0,W,H);
     ctx.textAlign="center";ctx.textBaseline="middle";ctx.font="bold 62px Georgia,serif";
