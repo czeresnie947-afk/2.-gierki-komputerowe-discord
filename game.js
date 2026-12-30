@@ -2,24 +2,28 @@ const APP_ID='1587581722923499631';
 const root=document.getElementById('game');
 const hint=document.getElementById('hint');
 const setHint=t=>{if(hint)hint.textContent=t;};
-const fail=e=>{console.error(e);setHint('Błąd: '+(e?.message||String(e)));};
+const fail=e=>{console.error(e);setHint('Błąd uruchamiania: '+(e?.stack||e?.message||String(e)));};
 
 async function loadOriginalProject(){
-  setHint('Ładowanie silnika Scratch…');
-  // Load Scaffolding as an ES module. Its documented API exports the
-  // Scaffolding namespace on window; awaiting the import avoids a race.
-  await import('https://cdn.jsdelivr.net/npm/@turbowarp/scaffolding@0.4.0/dist/scaffolding-with-music.js');
+  setHint('Sprawdzanie silnika Scratch…');
+  // The official Scaffolding bundle exports window.Scaffolding.
+  // Load it with a classic script tag in index.html, not as a module.
   const API=window.Scaffolding;
-  if(!API?.Scaffolding)throw new Error('Biblioteka Scaffolding została pobrana, ale nie udostępniła API. Sprawdź konsolę przeglądarki.');
+  if(!API?.Scaffolding)throw new Error('Nie załadował się plik scaffolding-with-music.js. Sprawdź dostęp do cdn.jsdelivr.net.');
 
-  setHint('Ładowanie oryginalnego projektu…');
-  const response=await fetch('./project.json.gz.b64',{cache:'no-store'});
+  setHint('Pobieranie oryginalnego projektu…');
+  const response=await fetch('./project.json.gz.b64?v=20261230-1818',{cache:'no-store'});
   if(!response.ok)throw new Error('Nie można pobrać danych projektu ('+response.status+').');
   const encoded=(await response.text()).trim();
   const alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
   const clean=encoded.replace(/=+$/,'');
   let acc=0,bits=0,bytes=[];
-  for(const ch of clean){acc=(acc<<6)|alphabet.indexOf(ch);bits+=6;if(bits>=8){bits-=8;bytes.push((acc>>bits)&255);}}
+  for(const ch of clean){
+    const value=alphabet.indexOf(ch);
+    if(value<0)throw new Error('Dane projektu zawierają nieprawidłowy znak Base64.');
+    acc=(acc<<6)|value;bits+=6;
+    if(bits>=8){bits-=8;bytes.push((acc>>bits)&255);}
+  }
   const json=await new Response(new Blob([new Uint8Array(bytes)]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
   const project=JSON.parse(json);
   if(!Array.isArray(project.targets)||!project.targets.length)throw new Error('Dane projektu Scratch są niekompletne.');
@@ -36,11 +40,11 @@ async function loadOriginalProject(){
     [storage.AssetType.ImageVector,storage.AssetType.ImageBitmap,storage.AssetType.Sound],
     asset=>'https://assets.scratch.mit.edu/internalapi/asset/'+asset.assetId+'.'+asset.dataFormat+'/get/'
   );
-  storage.onprogress=(total,loaded)=>setHint('Pobieranie oryginalnych grafik i dźwięków… '+loaded+'/'+total);
+  storage.onprogress=(total,loaded)=>setHint('Ładowanie oryginalnych grafik i dźwięków… '+loaded+'/'+total);
   await player.loadProject(json);
-  player.start();
   window.scratchPlayer=player;
-  setHint('Oryginalna gra Scratch — kliknij scenę, steruj strzałkami ← →');
+  player.greenFlag();
+  setHint('Oryginalna gra Scratch — kliknij scenę i używaj strzałek ← →');
 
   const unlockAudio=()=>{
     const ctx=player.audioEngine?.audioContext;
