@@ -5,10 +5,10 @@ const ctx = canvas.getContext("2d");
 const W = 800, H = 600;
 const images = {};
 for (const [key, src] of Object.entries({
-  scene: "./assets/scene.svg",
-  block: "./assets/block.svg",
-  helmet: "./assets/helmet.svg",
-  player: "./assets/player.svg"
+  scene: "./assets/Assets/Images/tlo.jpg",
+  block: "./assets/Assets/Images/bloczek.jpg",
+  helmet: "./assets/Assets/Images/kaska.png",
+  player: "./assets/Assets/Images/gierek.png"
 })) {
   const img = new Image();
   img.src = src;
@@ -54,7 +54,7 @@ function button(label,x,y,w,h,active=false){
   ctx.fillStyle=hover?"#f0d7a4":"#e6e1d3";
   ctx.strokeStyle="#252b2b"; ctx.lineWidth=3;
   ctx.fillRect(x,y,w,h); ctx.strokeRect(x,y,w,h);
-  ctx.fillStyle="#20282a"; ctx.font="bold 23px Georgia,serif";
+  ctx.fillStyle="#20282a"; ctx.font="bold 23px "Brodway",Georgia,serif";
   ctx.textAlign="center"; ctx.textBaseline="middle";
   ctx.fillText(label,x+w/2,y+h/2+1);
   if(active){ctx.strokeStyle="#a33b2c";ctx.lineWidth=4;ctx.strokeRect(x+4,y+4,w-8,h-8);}
@@ -63,19 +63,19 @@ function button(label,x,y,w,h,active=false){
 function drawTitle(){
   ctx.fillStyle="rgba(13,20,25,.45)";ctx.fillRect(0,0,W,H);
   ctx.textAlign="center";ctx.textBaseline="middle";
-  ctx.font="bold 66px Georgia,serif";ctx.lineWidth=5;ctx.strokeStyle="#172026";
+  ctx.font="bold 66px "Brodway",Georgia,serif";ctx.lineWidth=5;ctx.strokeStyle="#172026";
   ctx.strokeText("Gierka",400,110);ctx.fillStyle="#f1e7d2";ctx.fillText("Gierka",400,110);
-  ctx.font="bold 70px Georgia,serif";ctx.strokeText("Komputerowa",400,180);ctx.fillText("Komputerowa",400,180);
+  ctx.font="bold 70px "Brodway",Georgia,serif";ctx.strokeText("Komputerowa",400,180);ctx.fillText("Komputerowa",400,180);
   button("Graj",50,300,200,50);
   button("Ustawienia",50,350,200,50);
-  button("Wyjdź",50,400,200,50);
+  button("Wyjdz",50,400,200,50);
   ctx.font="15px Arial";ctx.fillStyle="#fff";ctx.textAlign="right";
   ctx.fillText("Wersja przeglądarkowa",780,575);
 }
 function drawSettings(){
   ctx.fillStyle="rgba(13,20,25,.62)";ctx.fillRect(0,0,W,H);
   ctx.textAlign="center";ctx.textBaseline="middle";
-  ctx.font="bold 54px Georgia,serif";ctx.fillStyle="#f1e7d2";ctx.fillText("Ustawienia",400,150);
+  ctx.font="bold 54px "Brodway",Georgia,serif";ctx.fillStyle="#f1e7d2";ctx.fillText("Ustawienia",400,150);
   button("Dźwięki: "+(audioEnabled?"WŁ.":"WYŁ."),260,260,280,58,audioEnabled);
   button("Wstecz",300,360,200,50);
   ctx.font="16px Arial";ctx.fillStyle="#fff";ctx.fillText("Dźwięki są generowane w przeglądarce.",400,450);
@@ -83,14 +83,14 @@ function drawSettings(){
 function drawGame(){
   drawAsset("scene",0,0,W,H);
   ctx.fillStyle="rgba(25,31,32,.78)";ctx.fillRect(0,0,W,48);
-  ctx.fillStyle="#f7f0dc";ctx.font="bold 24px Georgia,serif";ctx.textAlign="left";ctx.textBaseline="middle";
+  ctx.fillStyle="#f7f0dc";ctx.font="bold 24px "Brodway",Georgia,serif";ctx.textAlign="left";ctx.textBaseline="middle";
   ctx.fillText("Wynik: "+score+" bloczków betonowych",18,25);
   button("Pauza",660,7,120,34);
   drawAsset("player",playerX,472,128,128);
   for(const b of blocks) drawAsset(b.kind==="good"?"block":"helmet",b.x,b.y,64,64);
   if(paused){
     ctx.fillStyle="rgba(8,12,16,.72)";ctx.fillRect(0,0,W,H);
-    ctx.textAlign="center";ctx.textBaseline="middle";ctx.font="bold 62px Georgia,serif";
+    ctx.textAlign="center";ctx.textBaseline="middle";ctx.font="bold 62px "Brodway",Georgia,serif";
     ctx.fillStyle="#f4e8d0";ctx.fillText("PAUZA",400,205);
     button("Wznów",300,280,200,54);
     button("Menu",300,350,200,54);
