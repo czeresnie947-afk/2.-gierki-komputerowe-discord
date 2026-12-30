@@ -1,20 +1,13 @@
 <!doctype html>
 <html lang="pl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Gierki Komputerowe</title>
-<style>
-*{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;background:#111;display:grid;place-items:center;font-family:Arial,sans-serif;overflow:hidden}
-#wrap{width:min(100vw,133.333vh);aspect-ratio:4/3;position:relative;background:#000;overflow:hidden}
-#game{width:100%;height:100%;position:relative}
-#hint{position:absolute;bottom:7px;left:0;right:0;text-align:center;color:#fff9;font-size:clamp(9px,1.3vw,13px);pointer-events:none;text-shadow:0 1px 3px #000;z-index:5}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="refresh" content="0; url=./nowa-gra/">
+  <title>Gierka Komputerowa</title>
+  <script>location.replace(new URL("./nowa-gra/", location.href).href);</script>
 </head>
 <body>
-<div id="wrap"><div id="game"></div><div id="hint">Ładowanie oryginalnej gry…</div></div>
-<script src="./vendor/scaffolding-with-music.js"></script>
-<script type="module" src="game.js?v=20261230-2035"></script>
+  <p>Przenosimy do nowej gry… <a href="./nowa-gra/">Otwórz grę</a></p>
 </body>
 </html>
