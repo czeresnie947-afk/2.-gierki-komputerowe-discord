@@ -12,7 +12,7 @@ async function loadOriginalProject(){
   if(!API?.Scaffolding)throw new Error('Lokalny silnik Scratch nie udostępnił API Scaffolding. Sprawdź plik /vendor/scaffolding-with-music.js oraz jego konsolowy błąd ładowania.');
 
   setHint('Pobieranie oryginalnego projektu…');
-  const response=await fetch('./project.json.gz.b64?v=20261230-1818',{cache:'no-store'});
+  const response=await fetch('./project.json.gz.b64?v=20261230-2110',{cache:'no-store'});
   if(!response.ok)throw new Error('Nie można pobrać danych projektu ('+response.status+').');
   const encoded=(await response.text()).trim();
   const alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
@@ -38,7 +38,7 @@ async function loadOriginalProject(){
   const storage=player.storage;
   storage.addWebStore(
     [storage.AssetType.ImageVector,storage.AssetType.ImageBitmap,storage.AssetType.Sound],
-    asset=>new URL('assets/'+asset.assetId+'.'+asset.dataFormat,document.baseURI).href
+    asset=>'https://czeresnie947-afk.github.io/2.-gierki-komputerowe-discord/assets/'+asset.assetId+'.'+asset.dataFormat
   );
   storage.onprogress=(total,loaded)=>setHint('Ładowanie oryginalnych grafik i dźwięków… '+loaded+'/'+total);
   await player.loadProject(json);
