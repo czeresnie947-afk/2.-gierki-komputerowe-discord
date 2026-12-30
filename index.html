@@ -1,2 +1,28 @@
 <!doctype html>
-<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Gierki Komputerowe</title><style>*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#111;display:grid;place-items:center;font-family:Arial,sans-serif;overflow:hidden}#wrap{width:min(100vw,133.333vh);aspect-ratio:4/3;position:relative;background:#000}canvas{width:100%;height:100%;display:block;touch-action:none}#hint{position:absolute;bottom:7px;left:0;right:0;text-align:center;color:#fff9;font-size:clamp(9px,1.3vw,13px);pointer-events:none}</style></head><body><div id="wrap"><canvas id="game" width="480" height="360"></canvas><div id="hint">← → / A D — poruszaj Gierkiem · Kliknij ekran, aby rozpocząć</div></div><script type="module" src="game.js"></script></body></html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Gierki Komputerowe</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;background:#111;display:grid;place-items:center;font-family:Arial,sans-serif;overflow:hidden}
+#wrap{width:min(100vw,133.333vh);aspect-ratio:4/3;position:relative;background:#000}
+canvas{width:100%;height:100%;display:block;touch-action:none}
+#hint{position:absolute;bottom:7px;left:0;right:0;text-align:center;color:#fff9;font-size:clamp(9px,1.3vw,13px);pointer-events:none;text-shadow:0 1px 3px #000}
+</style>
+</head>
+<body>
+<div id="wrap">
+<canvas id="game" width="480" height="360"></canvas>
+<div id="hint">Ładowanie oryginalnej gry…</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/scratch-storage@4.0.0/dist/web/scratch-storage.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/scratch-svg-renderer@3.0.101/dist/web/scratch-svg-renderer.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/scratch-render@2.0.0/dist/web/scratch-render.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/scratch-audio@2.0.279/dist/web/scratch-audio.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/scratch-vm@5.0.268/dist/web/scratch-vm.js"></script>
+<script type="module" src="game.js"></script>
+</body>
+</html>
