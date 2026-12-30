@@ -6,8 +6,11 @@ const fail=e=>{console.error(e);setHint('Nie udało się uruchomić oryginalnego
 
 async function loadOriginalProject(){
   setHint('Ładowanie oryginalnej gry Scratch…');
-  const required=['VirtualMachine','ScratchRender','ScratchStorage','AudioEngine','ScratchSVGRenderer','JSZip'];
-  const missing=required.filter(k=>!window[k]);
+  const StorageClass=window.ScratchStorage||window.Scratch?.Storage;
+  const AudioClass=window.AudioEngine||window.ScratchAudio;
+  const VMClass=window.VirtualMachine||window.NotVirtualMachine;
+  const required=[['VirtualMachine',VMClass],['ScratchRender',window.ScratchRender],['ScratchStorage',StorageClass],['AudioEngine',AudioClass],['JSZip',window.JSZip]];
+  const missing=required.filter(([,v])=>!v).map(([k])=>k);
   if(missing.length)throw new Error('Brak bibliotek: '+missing.join(', '));
 
   // Decode the original project.json (gzip + base64).
@@ -40,17 +43,20 @@ async function loadOriginalProject(){
   }));
   const sb3=await zip.generateAsync({type:'uint8array',compression:'DEFLATE',compressionOptions:{level:6}});
 
-  const vm=new VirtualMachine();
-  const renderer=new ScratchRender(canvas);
-  const storage=new ScratchStorage();
-  const Audio=window.AudioEngine;
-  const audio=new Audio();
+  const vm=new VMClass();
+  const renderer=new window.ScratchRender(canvas);
+  const storage=new StorageClass();
+  const audio=new AudioClass();
+  if(typeof storage.addWebSource==='function'){
+    const types=storage.AssetType;
+    storage.addWebSource([types.ImageVector,types.ImageBitmap,types.Sound],asset=>'https://cdn.assets.scratch.mit.edu/internalapi/asset/'+asset.assetId+'.'+asset.dataFormat+'/get/');
+  }
   vm.attachStorage(storage);
   vm.attachRenderer(renderer);
   vm.attachAudioEngine(audio);
-  if(window.ScratchSVGRenderer){
-    vm.attachV2SVGAdapter(new ScratchSVGRenderer.SVGRenderer());
-    vm.attachV2BitmapAdapter(new ScratchSVGRenderer.BitmapAdapter());
+  if(window.ScratchSVGRenderer&&vm.attachV2SVGAdapter){
+    vm.attachV2SVGAdapter(new window.ScratchSVGRenderer.SVGRenderer());
+    vm.attachV2BitmapAdapter(new window.ScratchSVGRenderer.BitmapAdapter());
   }
   vm.setCompatibilityMode(true);
   await vm.loadProject(sb3);
