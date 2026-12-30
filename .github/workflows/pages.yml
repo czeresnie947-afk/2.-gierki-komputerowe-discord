@@ -30,6 +30,42 @@ jobs:
             https://unpkg.com/@turbowarp/scaffolding@0.4.0/dist/scaffolding-with-music.js \
             --output vendor/scaffolding-with-music.js
           test -s vendor/scaffolding-with-music.js
+      - name: Download original Scratch costumes and sounds
+        run: |
+          python3 - <<'PY'
+          import base64, gzip, json, pathlib, urllib.request, time
+          encoded = pathlib.Path("project.json.gz.b64").read_text().strip()
+          project = json.loads(gzip.decompress(base64.b64decode(encoded)))
+          assets = {}
+          for target in project.get("targets", []):
+              for item in target.get("costumes", []) + target.get("sounds", []):
+                  asset_id = item.get("assetId")
+                  ext = item.get("dataFormat")
+                  if asset_id and ext:
+                      assets[f"{asset_id}.{ext}"] = True
+          out = pathlib.Path("assets")
+          out.mkdir(exist_ok=True)
+          print(f"Downloading {len(assets)} original Scratch assets")
+          for filename in assets:
+              url = f"https://assets.scratch.mit.edu/internalapi/asset/{filename}/get/"
+              request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+              last_error = None
+              for attempt in range(4):
+                  try:
+                      with urllib.request.urlopen(request, timeout=30) as response:
+                          data = response.read()
+                      if not data:
+                          raise RuntimeError("empty asset")
+                      (out / filename).write_bytes(data)
+                      print(f"OK {filename} ({len(data)} bytes)")
+                      last_error = None
+                      break
+                  except Exception as error:
+                      last_error = error
+                      time.sleep(attempt + 1)
+              if last_error:
+                  raise SystemExit(f"Could not download {filename}: {last_error}")
+          PY
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload site artifact
