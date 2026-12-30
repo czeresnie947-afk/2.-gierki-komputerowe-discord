@@ -111,12 +111,13 @@ function drawSettings() {
 }
 function drawGame() {
   drawAsset("scene", 0, 0, W, H);
-  ctx.fillStyle = "rgba(25,31,32,.78)"; ctx.fillRect(0, 0, W, 48);
+  ctx.fillStyle = "#858585"; ctx.fillRect(0, 0, W, 50);
   ctx.fillStyle = "#f7f0dc";
-  ctx.font = 'bold 24px "Brodway", Georgia, serif';
-  ctx.textAlign = "left"; ctx.textBaseline = "middle";
-  ctx.fillText("Wynik: " + score + " bloczkow betonowych", 18, 25);
-  button("Pauza", 660, 7, 120, 34);
+  ctx.font = 'bold 40px "Brodway", Georgia, serif';
+  ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillStyle = "#f4f4f4";
+  ctx.fillText("Wynik: " + score + " bloczkow betonowych", 400, 25);
+  
   drawAsset("player", playerX, 472, 128, 128);
   for (const b of blocks) drawAsset(b.kind === "good" ? "block" : "helmet", b.x, b.y, 64, 64);
   if (paused) {
@@ -164,7 +165,7 @@ function hit(x, y) {
     if (paused) {
       if (x >= 300 && x <= 500 && y >= 280 && y <= 334) { resume(); return; }
       if (x >= 300 && x <= 500 && y >= 350 && y <= 404) { screen = "menu"; makeGame(); playMusic(); return; }
-    } else if (x >= 660 && x <= 780 && y >= 7 && y <= 41) pause();
+    } else if (x >= 660 && x <= 780 && y >= 7 && y <= 50) pause();
   }
 }
 function render() {
