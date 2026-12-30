@@ -138,7 +138,7 @@ function resume(){
 }
 function render(){
   ctx.clearRect(0,0,W,H);
-  if(images.scene.complete) ctx.drawImage(images.scene,0,0,W,H);
+  drawAsset("scene",0,0,W,H);
   else {ctx.fillStyle="#657b7d";ctx.fillRect(0,0,W,H);}
   if(screen==="menu") drawTitle();
   else if(screen==="settings") drawSettings();
