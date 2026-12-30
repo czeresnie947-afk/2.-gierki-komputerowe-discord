@@ -6,15 +6,19 @@ const fail=e=>{console.error(e);setHint('Błąd uruchamiania gry: '+(e?.message|
 
 async function loadOriginalProject(){
   setHint('Ładowanie oryginalnego projektu Scratch…');
-  if(!window.Scaffolding?.Scaffolding)throw new Error('Nie załadował się silnik Scratch z dźwiękiem (Scaffolding).');
+  if(!window.Scaffolding?.Scaffolding)throw new Error('Nie załadował się silnik Scratch.');
 
-  const encoded=await fetch('./project.json.gz.b64',{cache:'no-store'}).then(r=>{
-    if(!r.ok)throw new Error('Nie można pobrać danych oryginalnego projektu.');
-    return r.text();
-  });
-  const binary=Uint8Array.from(atob(encoded.trim()),c=>c.charCodeAt(0));
-  const decompressed=await new Response(new Blob([binary]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
-  const project=JSON.parse(new TextDecoder().decode(decompressed));
+  const response=await fetch('./project.json.gz.b64',{cache:'no-store'});
+  if(!response.ok)throw new Error('Nie można pobrać oryginalnych danych projektu ('+response.status+').');
+  const encoded=(await response.text()).trim();
+  const binary=Uint8Array.from(atob(encoded),c=>c.charCodeAt(0));
+  const decompressed=await new Response(
+    new Blob([binary]).stream().pipeThrough(new DecompressionStream('gzip'))
+  ).arrayBuffer();
+  const projectJSON=new TextDecoder().decode(decompressed);
+  // Validate the embedded Scratch project before handing it to the player.
+  const project=JSON.parse(projectJSON);
+  if(!Array.isArray(project.targets)||!project.targets.length)throw new Error('Dane projektu Scratch są niekompletne.');
 
   const player=new window.Scaffolding.Scaffolding();
   player.width=480;
@@ -22,22 +26,31 @@ async function loadOriginalProject(){
   player.resizeMode='preserve-ratio';
   player.setup();
   player.appendTo(root);
-  player.storage.onprogress=(total,loaded)=>setHint('Ładowanie oryginalnych grafik i dźwięków… '+loaded+'/'+total);
-  await player.loadProject(project);
-  player.start();
+
+  // Critical: Scratch Storage must know where original costume and sound assets live.
+  // Without this store Scratch displays gray question-mark placeholders and has no audio.
+  const storage=player.storage;
+  storage.addWebStore(
+    [storage.AssetType.ImageVector,storage.AssetType.ImageBitmap,storage.AssetType.Sound],
+    asset=>'https://assets.scratch.mit.edu/internalapi/asset/'+asset.assetId+'.'+asset.dataFormat+'/get/'
+  );
+  storage.onprogress=(total,loaded)=>{
+    setHint('Pobieranie oryginalnych grafik i dźwięków… '+loaded+'/'+total);
+  };
+
+  // Scaffolding accepts project.json text directly; assets are resolved by addWebStore above.
+  await player.loadProject(projectJSON);
+  player.greenFlag();
   window.scratchPlayer=player;
   setHint('Oryginalna gra Scratch — kliknij scenę i używaj strzałek ← →');
 
-  // Scaffolding handles Scratch keyboard, mouse, stage scaling, monitors and audio.
-  // Browsers require a real user gesture before audio can play.
   const unlockAudio=()=>{
-    const ctx=player.audioEngine?.audioContext;
-    if(ctx?.state==='suspended')ctx.resume().catch(console.warn);
-    root.removeEventListener('pointerdown',unlockAudio);
-    window.removeEventListener('keydown',unlockAudio);
+    const audio=player.audioEngine;
+    const context=audio?.audioContext||audio?.context;
+    if(context?.state==='suspended')context.resume().catch(console.warn);
   };
-  root.addEventListener('pointerdown',unlockAudio,{once:true});
-  window.addEventListener('keydown',unlockAudio,{once:true});
+  root.addEventListener('pointerdown',unlockAudio);
+  window.addEventListener('keydown',unlockAudio);
 }
 
 loadOriginalProject().catch(fail);
