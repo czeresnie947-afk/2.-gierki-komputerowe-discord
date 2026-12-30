@@ -38,7 +38,7 @@ async function loadOriginalProject(){
   const storage=player.storage;
   storage.addWebStore(
     [storage.AssetType.ImageVector,storage.AssetType.ImageBitmap,storage.AssetType.Sound],
-    asset=>'https://assets.scratch.mit.edu/internalapi/asset/'+asset.assetId+'.'+asset.dataFormat+'/get/'
+    asset=>new URL('assets/'+asset.assetId+'.'+asset.dataFormat,document.baseURI).href
   );
   storage.onprogress=(total,loaded)=>setHint('Ładowanie oryginalnych grafik i dźwięków… '+loaded+'/'+total);
   await player.loadProject(json);
