@@ -101,6 +101,9 @@ function update(dt){
   const step=dt/16.6667;
   if(keys.left) playerX-=10*step;
   if(keys.right) playerX+=10*step;
+  playerX=Math.max(0,Math.min(W-128,playerX));
+  // Speed follows the current score and remains playable at higher scores.
+  blockSpeed=Math.min(12,1+Math.floor(Math.max(0,score)/10));
   for(const b of blocks){
     b.y+=blockSpeed*step;
     if(collides({x:playerX,y:472,w:128,h:128},{x:b.x,y:b.y,w:64,h:64})){
@@ -110,7 +113,6 @@ function update(dt){
     }
     if(b.y>600){b.y=-64;b.x=rand(0,736);}
   }
-  if(score<100&&score>20&&!paused) blockSpeed=Math.floor(score/10);
 }
 function hit(x,y){
   if(screen==="menu"){
@@ -132,9 +134,6 @@ function pause(){
 }
 function resume(){
   paused=false;
-  if(blockSpeed===0) blockSpeed=1;
-  if(score>100) blockSpeed=9;
-  if(score<20) blockSpeed=1;
 }
 function render(){
   ctx.clearRect(0,0,W,H);
