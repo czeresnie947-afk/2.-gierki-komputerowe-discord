@@ -177,4 +177,11 @@ window.addEventListener("keyup",e=>{
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&screen==="game")pause();});
 makeGame();
 requestAnimationFrame(loop);
+if(new URLSearchParams(location.search).has("frame_id")){
+  import("https://esm.sh/@discord/embedded-app-sdk").then(async({DiscordSDK})=>{
+    const sdk=new DiscordSDK("1587581722923499631");
+    await sdk.ready();
+    window.discordSdk=sdk;
+  }).catch(e=>console.warn("Discord SDK:",e));
+}
 })();
